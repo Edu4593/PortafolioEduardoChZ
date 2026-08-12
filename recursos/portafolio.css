@@ -39,61 +39,77 @@ body {
 /* Navbar */
 .navbar {
     display: flex;
-    justify-content: flex-end;
     align-items: center;
+    justify-content: space-between;
+
     position: sticky;
     top: 0;
     z-index: 1000;
+
     min-height: 180px;
-    padding: 1rem 2rem 1rem 8.5rem; /* Espacio reservado para el logo absoluto */
+    padding: 1rem 3rem 1rem 8rem;
+
     background: rgba(15, 17, 21, 0.92);
     backdrop-filter: blur(6px);
-    max-width: 1100px;
-    margin: 0 auto;
+
+    width: 100%;
 }
+
 .logo {
-    position: absolute;
-    left: -0.5rem;
-    top: 50%;
-    transform: translateY(-50%);
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .nav-logo {
     height: 150px;
-    width: auto;  
+    width: auto;
     object-fit: contain;
-    filter: drop-shadow(0px 2px 8px rgba(255, 102, 0, 0.2)); 
+    filter: drop-shadow(0px 2px 8px rgba(255, 102, 0, 0.2));
     transition: transform 0.3s ease;
 }
 
 .nav-logo:hover {
-    transform: scale(1.05); 
+    transform: scale(1.05);
 }
 
-.logo span { color: var(--primary); }
+.nav-right {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
 
 .navbar nav {
-    transform: translateY(-14px);
+    display: flex;
+    align-items: center;
+    gap: 3rem;
 }
 
 .navbar nav a {
     color: var(--text-muted);
     text-decoration: none;
-    margin-left: 1.5rem;
+    font-size: 18px;
     transition: color 0.3s;
 }
-.navbar nav a:hover { color: var(--tertiary); }
 
+.navbar nav a:hover {
+    color: var(--tertiary);
+}
 
+.lang-switch {
+    margin-left: 3rem;
+    display: flex;
+    align-items: center;
+}
 
 /* Evita que las secciones queden ocultas bajo la navbar sticky */
 section[id] {
     scroll-margin-top: 200px;
 }
 
-/* Hero Section */
+
+
+/* 2. Mayor separación en la sección Hero */
 .hero {
     display: flex;
     align-items: flex-start;
@@ -140,7 +156,8 @@ section[id] {
 }
 /* Sección Sobre Mí */
 .about-section {
-    padding: 4rem 0;
+    padding: 5rem 0;
+    border-top: 1px solid #1c212b;
 }
 
 .about-container {
@@ -148,6 +165,7 @@ section[id] {
     grid-template-columns: 1.2fr 1fr;
     gap: 3rem;
     align-items: start;
+    margin-top: 2.5rem;
 }
 
 .about-text p {
@@ -205,11 +223,11 @@ section[id] {
 
 .tab-panel {
     display: none;
-    animation: fadeIn 0.4s ease forwards;
 }
 
 .tab-panel.active {
     display: block;
+    animation: fadeIn 0.4s ease forwards;
 }
 
 .tab-panel p {
@@ -360,11 +378,17 @@ section[id] {
 }
 
 /* Sección Proyectos */
-.projects-section { padding: 4rem 0; }
-.section-title { font-size: 2rem; margin-bottom: 2rem; border-left: 4px solid var(--secondary); padding-left: 10px; }
+.projects-section { padding: 5rem 0; border-top: 1px solid #1c212b; }
+.section-title { font-size: 2rem; margin-bottom: 1.5rem; border-left: 4px solid var(--secondary); padding-left: 14px; }
+.section-description {
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+    max-width: 700px;
+    line-height: 1.7;
+}
 
 /* Filtros */
-.filter-container { display: flex; gap: 1rem; margin-bottom: 2rem; }
+.filter-container { display: flex; gap: 1rem; margin-bottom: 2.5rem; }
 .filter-btn {
     background: transparent;
     border: 1px solid #334155;
@@ -384,7 +408,7 @@ section[id] {
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2rem;
+    gap: 2.5rem;
 }
 
 .project-card {
@@ -392,14 +416,15 @@ section[id] {
     border: 1px solid #222731;
     border-radius: 6px;
     overflow: hidden;
-    transition: transform 0.3s, border-color 0.3s;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 .project-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
     border-color: var(--primary);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
 }
 
-.card-body { padding: 1.5rem; }
+.card-body { padding: 2rem; }
 
 .project-tag {
     font-size: 0.75rem;
@@ -407,15 +432,15 @@ section[id] {
     padding: 0.25rem 0.5rem;
     border-radius: 4px;
     display: inline-block;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
 }
 .tag-backend { background-color: rgba(102, 128, 0, 0.2); color: #a1c41a; border: 1px solid var(--tertiary); }
 .tag-frontend { background-color: rgba(212, 0, 0, 0.2); color: #ff4d4d; border: 1px solid var(--secondary); }
 
-.card-body h4 { font-size: 1.25rem; margin-bottom: 0.5rem; }
-.card-body p { color: var(--text-muted);  margin-bottom: 1.5rem; font-size: 18px;}
+.card-body h4 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+.card-body p { color: var(--text-muted);  margin-bottom: 1.75rem; font-size: 18px;}
 
-.tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
 .tech-stack span { background-color: #222731; font-size: 0.8rem; padding: 0.2rem 0.5rem; border-radius: 4px; color: var(--text-main); }
 
 .project-links { display: flex; justify-content: space-between; font-size: 0.9rem; }
@@ -424,15 +449,16 @@ section[id] {
 .link-repo { color: var(--text-muted); }
 .link-repo:hover { color: #fff; }
 
-footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid #181b22; margin-top: 4rem; }
+footer { text-align: center; padding: 3rem 2rem; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid #181b22; margin-top: 5rem; }
 
 /* Sección Tecnologías */
 .stack-section {
-    padding: 4rem 0;
+    padding: 5rem 0;
+    border-top: 1px solid #1c212b;
 }
 
 .stack-group {
-    margin-bottom: 2rem;
+    margin-bottom: 2.25rem;
 }
 
 .stack-group h4 {
@@ -448,13 +474,15 @@ footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size:
 
 /* Sección Contacto */
 .contact-section {
-    padding: 4rem 0;
+    padding: 5rem 0 6rem;
+    border-top: 1px solid #1c212b;
 }
 
 .contact-subtitle {
     color: var(--text-muted);
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
     font-size: 1.05rem;
+    max-width: 600px;
 }
 
 .contact-container {
@@ -581,8 +609,8 @@ footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size:
 .lang-switch {
     display: inline-flex;
     align-items: center;
-    margin-left: 2rem;
-    margin-bottom: 1.5rem;
+    margin-left: 3.75rem;
+    margin-bottom: 0;
     background: rgba(255, 255, 255, 0.04);
     padding: 3px 4px;
     border-radius: 20px;
@@ -623,7 +651,8 @@ footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size:
 .project-card {
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
                 opacity 0.4s ease, 
-                border-color 0.3s ease;
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
     opacity: 1;
     transform: scale(1);
 }
@@ -658,6 +687,7 @@ footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size:
     grid-template-columns: 1.2fr 1fr;
     gap: 2.5rem;
     align-items: center;
+    margin-top: 2.5rem;
 }
 
 .stack-image img {
@@ -680,39 +710,185 @@ footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size:
     transform: translateY(-2px);
 }
 
-
-.section-description {
- 
-  margin-top: -0.5rem;
-  margin-bottom: 1.5rem;
-  max-width: 600px;
-  line-height: 1.5;
+/* Estilos base del botón hamburguesa (Oculto en escritorio) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+    margin-right: 1rem;
 }
+
+.hamburger .bar {
+    height: 3px;
+    width: 100%;
+    background-color: var(--text-main);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Animación del icono a 'X' cuando está activo */
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+
+.scroll-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background-color: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 14px rgba(255, 102, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.scroll-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-top-btn:hover {
+    background-color: #e05500;
+    transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   MOVIMIENTO / ANIMACIONES: carga de página + revelado al hacer scroll
+   ========================================================================== */
+
+/* Animación de entrada de la página (hero) */
+.hero-content > * {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: heroRise 0.7s ease forwards;
+}
+.hero-content h1 { animation-delay: 0.05s; }
+.hero-content h2 { animation-delay: 0.15s; }
+.hero-content p  { animation-delay: 0.25s; }
+.hero-content .cta-buttons { animation-delay: 0.35s; }
+
+.hero-presentation {
+    opacity: 0;
+    transform: translateX(24px);
+    animation: heroSlideIn 0.8s 0.2s ease forwards;
+}
+
+@keyframes heroRise {
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroSlideIn {
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Elementos que se revelan al entrar en el viewport (activados por JS) */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Retraso escalonado para las tarjetas de proyectos */
+.projects-grid .project-card.reveal:nth-child(1) { transition-delay: 0s; }
+.projects-grid .project-card.reveal:nth-child(2) { transition-delay: 0.12s; }
+.projects-grid .project-card.reveal:nth-child(3) { transition-delay: 0.24s; }
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .hero-content > *,
+    .hero-presentation,
+    .reveal {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
 /* Responsivo */
 @media (max-width: 768px) {
     .navbar {
-        min-height: 76px;
-        padding: 0.75rem 1rem 0.75rem 5.75rem;
+        min-height: 90px;
+        padding: 0.5rem 1.5rem;
+        justify-content: space-between;
+        position: relative; /* Asegura el contexto de posicionamiento absoluto */
     }
     .logo {
         left: 1rem;
     }
     .nav-logo {
-        height: 46px;
+        height: 70px;
     }
+
+    /* Menú móvil desplegable */
     .navbar nav {
-        transform: none;
+        display: none; /* Oculto por defecto */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: rgba(15, 17, 21, 0.98);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 0;
+        gap: 1.2rem;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        transform: translateY(0);
+        z-index: 999;
     }
+
+    /* Estado activo del menú cuando JavaScript añade la clase .active */
+    .navbar nav.active {
+        display: flex !important; /* Fuerza el layout flex vertical */
+        animation: fadeInDown 0.3s ease forwards;
+    }
+
     .navbar nav a {
-        margin-left: 1rem;
+        margin-left: 0;
+        font-size: 1.1rem;
+        width: 100%;
+        text-align: center;
+        padding: 0.5rem 0;
     }
-    .hero { flex-direction: column; text-align: center; }
+
+    .hamburger {
+        display: flex; /* Se muestra en móviles */
+    }
+
+    .hero { flex-direction: column; text-align: center; padding: 3.5rem 0 4.5rem; }
     .hero-presentation {
         max-width: 100%;
     }
     .hero-content h1 { font-size: 2.2rem; }
     .filter-container { overflow-x: auto; padding-bottom: 0.5rem; }
-
 
     .about-container {
         grid-template-columns: 1fr;
@@ -736,5 +912,9 @@ footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size:
 
     .stack-image {
         order: 2; /* Pasa la imagen abajo en pantallas pequeñas */
+    }
+
+    .about-section, .projects-section, .stack-section, .contact-section {
+        padding: 3.5rem 0;
     }
 }

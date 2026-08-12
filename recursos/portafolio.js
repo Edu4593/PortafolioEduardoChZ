@@ -1,8 +1,44 @@
 document.addEventListener('DOMContentLoaded', () => {
+    /* ==========================================================================
+       1. MENÚ HAMBURGUESA & NAVEGACIÓN RESPONSIVE
+       ========================================================================== */
+    const hamburger = document.getElementById('hamburger-btn');
+    const navMenu = document.getElementById('nav-menu');
+    const navLinks = document.querySelectorAll('#nav-menu a');
+    const navbar = document.querySelector('.navbar');
+
+    if (hamburger && navMenu) {
+        // Toggle (Abrir/Cerrar) menú
+        hamburger.addEventListener('click', (e) => {
+            e.stopPropagation(); // Evita que el click se propague al document
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace interno
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Cerrar menú si el usuario hace clic fuera del header/navbar
+        document.addEventListener('click', (event) => {
+            const isClickInsideNavbar = navbar.contains(event.target);
+            
+            if (!isClickInsideNavbar && navMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+    }
+
+    /* ==========================================================================
+       2. FILTRADO DE PROYECTOS
+       ========================================================================== */
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
-    const tabs = document.querySelectorAll(".tab-btn");
-    const panels = document.querySelectorAll(".tab-panel");
 
     filterButtons.forEach(button => {
         button.addEventListener('click', () => {
@@ -25,27 +61,32 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    /* ==========================================================================
+       3. PERFIL PROFESIONAL / DESPLEGABLE
+       ========================================================================== */
     const btnContacto = document.getElementById('btnContacto');
     const infoContacto = document.getElementById('infoContacto');
 
     if (btnContacto && infoContacto) {
         btnContacto.addEventListener('click', (e) => {
-            e.preventDefault(); // Evita que la página salte hacia arriba por el href="#"
-            infoContacto.classList.toggle('show'); // Alterna la clase para mostrar/ocultar
+            e.preventDefault();
+            infoContacto.classList.toggle('show');
         });
     }
 
+    /* ==========================================================================
+       4. PESTAÑAS (TABS) DE SOBRE MÍ
+       ========================================================================== */
+    const tabs = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".tab-panel");
 
     tabs.forEach(tab => {
         tab.addEventListener("click", () => {
-            // Remover estado activo de todos los botones y paneles
             tabs.forEach(t => t.classList.remove("active"));
             panels.forEach(p => p.classList.remove("active"));
 
-            // Añadir estado activo al botón clickeado
             tab.classList.add("active");
 
-            // Mostrar el panel correspondiente
             const targetPanel = document.getElementById(tab.dataset.tab);
             if (targetPanel) {
                 targetPanel.classList.add("active");
@@ -53,7 +94,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-
+    /* ==========================================================================
+       5. FORMULARIO DE CONTACTO (AJAX)
+       ========================================================================== */
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
 
@@ -64,7 +107,6 @@ document.addEventListener('DOMContentLoaded', () => {
             formStatus.textContent = 'Enviando mensaje...';
             formStatus.className = 'form-status';
 
-            // Convertimos los campos del formulario a un objeto JSON
             const data = new FormData(contactForm);
             const payload = Object.fromEntries(data.entries());
 
@@ -99,7 +141,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-
+    /* ==========================================================================
+       6. INTERNACIONALIZACIÓN (i18n - ES / EN)
+       ========================================================================== */
     const translations = {
         es: {
             // Navbar
@@ -142,7 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
             "tab-vision": "Visión",
             "tab-values": "Valores",
             "mission-text": "Desarrollar soluciones de software eficientes, seguras y escalables mediante el uso de tecnologías .NET y buenas prácticas de programación, aplicando principios de código limpio y aprendizaje continuo para generar valor a las organizaciones y resolver problemas reales de manera efectiva.",
-            "vision-text": "Ser un desarrollador backend highly especializado en el ecosistema Microsoft, reconocido por la calidad, seguridad e innovación de mis soluciones tecnológicas. Aspiro a diseñar e implementar sistemas robustos y escalables que impulsen la transformación digital de organizaciones a nivel nacional e internacional.",
+            "vision-text": "Ser un desarrollador backend altamente especializado en el ecosistema Microsoft, reconocido por la calidad, seguridad e innovación de mis soluciones tecnológicas. Aspiro a diseñar e implementar sistemas robustos y escalables que impulsen la transformación digital de organizaciones a nivel nacional e internacional.",
             "val-resp-title": "Responsabilidad:",
             "val-resp-text": "Siempre cumplo con los trabajos asignados en el tiempo establecido.",
             "val-int-title": "Integridad:",
@@ -260,21 +304,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnEs = document.getElementById('lang-es');
     const btnEn = document.getElementById('lang-en');
 
-    // Cambia el idioma y actualiza los elementos de la interfaz
     function setLanguage(lang) {
         localStorage.setItem('preferred_lang', lang);
 
         if (lang === 'en') {
-            btnEn.classList.add('active');
-            btnEs.classList.remove('active');
+            if (btnEn) btnEn.classList.add('active');
+            if (btnEs) btnEs.classList.remove('active');
             document.documentElement.lang = 'en';
         } else {
-            btnEs.classList.add('active');
-            btnEn.classList.remove('active');
+            if (btnEs) btnEs.classList.add('active');
+            if (btnEn) btnEn.classList.remove('active');
             document.documentElement.lang = 'es';
         }
 
-        // Actualizar textos normales
+        // Actualizar elementos de texto regular
         document.querySelectorAll('[data-i18n]').forEach(element => {
             const key = element.getAttribute('data-i18n');
             if (translations[lang] && translations[lang][key]) {
@@ -291,13 +334,63 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Event listeners para los botones del navbar
     if (btnEs && btnEn) {
         btnEs.addEventListener('click', () => setLanguage('es'));
         btnEn.addEventListener('click', () => setLanguage('en'));
     }
 
-    // Idioma inicial guardado o por defecto Español
     const savedLang = localStorage.getItem('preferred_lang') || 'es';
     setLanguage(savedLang);
+    
+
+    /* ==========================================================================
+   7. BOTÓN SCROLL TO TOP
+   ========================================================================== */
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+if (scrollTopBtn) {
+    // Mostrar u ocultar el botón según el desplazamiento vertical
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            scrollTopBtn.classList.add('show');
+        } else {
+            scrollTopBtn.classList.remove('show');
+        }
+    });
+
+    // Al hacer clic, desplaza la página arriba suavemente
+    scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    }
+
+    /* ==========================================================================
+       8. REVELADO DE SECCIONES AL HACER SCROLL (IntersectionObserver)
+       ========================================================================== */
+    const revealItems = document.querySelectorAll('.reveal');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (revealItems.length) {
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+            // Sin animación: mostrar todo de inmediato
+            revealItems.forEach(el => el.classList.add('in-view'));
+        } else {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                        revealObserver.unobserve(entry.target); // Solo se anima una vez
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -60px 0px'
+            });
+
+            revealItems.forEach(el => revealObserver.observe(el));
+        }
+    }
 });

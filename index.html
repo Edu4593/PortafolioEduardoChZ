@@ -12,25 +12,39 @@
 
 <body>
 
-    <!-- Navegación Minimalista -->
-    <header class="navbar">
-        <div class="logo">
-            <img src="recursos/imagenes/logo.png" alt="Logo de Eduardo Chacon" class="nav-logo">
-        </div>
-        <nav>
+   <header class="navbar">
+
+    <div class="logo">
+        <img src="recursos/imagenes/logo.png"
+             alt="Logo de Eduardo Chacon"
+             class="nav-logo">
+    </div>
+
+    <div class="nav-right">
+
+        <button class="hamburger" id="hamburger-btn" aria-label="Abrir menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <nav id="nav-menu">
             <a href="#" data-i18n="nav-home">Inicio</a>
             <a href="#about" data-i18n="nav-about">Sobre Mí</a>
             <a href="#projects" data-i18n="nav-projects">Proyectos</a>
             <a href="#stack" data-i18n="nav-stack">Tecnologías</a>
             <a href="#contact" data-i18n="nav-contact">Contacto</a>
-
         </nav>
+
         <div class="lang-switch">
             <button id="lang-es" class="lang-btn active">ES</button>
             <span class="lang-divider">|</span>
             <button id="lang-en" class="lang-btn">EN</button>
         </div>
-    </header>
+
+    </div>
+
+</header>
 
     <main class="container">
         <!-- Hero Section -->
@@ -69,7 +83,7 @@
         </section>
 
         <!-- Filtros de Proyectos -->
-        <section id="projects" class="projects-section">
+        <section id="projects" class="projects-section reveal">
             <h3 class="section-title" data-i18n="title-projects">Proyectos Destacados</h3>
             <p class="section-description" data-i18n="desc-projects">
                 Una selección de los trabajos más relevantes en los que he trabajado, aplicando buenas prácticas de
@@ -84,7 +98,7 @@
 
             <div class="projects-grid">
                 <!-- Proyecto 1: SGSF -->
-                <div class="project-card" data-category="backend">
+                <div class="project-card reveal" data-category="backend">
                     <div class="card-body">
                         <span class="project-tag tag-backend">Back-End & Azure</span>
                         <h4 data-i18n="p1-title">Sistema de Gestión de Solicitudes Forestales</h4>
@@ -105,7 +119,7 @@
                 </div>
 
                 <!-- Proyecto 2: Colmar Solution -->
-                <div class="project-card" data-category="frontend">
+                <div class="project-card reveal" data-category="frontend">
                     <div class="card-body">
                         <span class="project-tag tag-frontend" data-i18n="p2-tag">Maquetación / UI</span>
                         <h4>Colmar Academy Solution</h4>
@@ -126,7 +140,7 @@
         </section>
 
         <!-- Sobre Mí -->
-        <section id="about" class="about-section">
+        <section id="about" class="about-section reveal">
             <h3 class="section-title" data-i18n="title-about">Sobre Mí</h3>
 
             <div class="about-container">
@@ -198,7 +212,7 @@
 
 
         <!-- Sección de Tecnologías -->
-        <section id="stack" class="stack-section">
+        <section id="stack" class="stack-section reveal">
             <h3 class="section-title" data-i18n="title-stack">Tecnologías</h3>
             <p class="section-description" data-i18n="desc-stack">
                 Herramientas, lenguajes y frameworks con los que trabajo en mi día a día para construir aplicaciones
@@ -238,7 +252,7 @@
         </section>
 
         <!-- Contacto -->
-        <section id="contact" class="contact-section">
+        <section id="contact" class="contact-section reveal">
             <h3 class="section-title" data-i18n="title-contact">Contacto</h3>
             <p class="contact-subtitle" data-i18n="contact-subtitle">
                 ¿Deseas discutir una oportunidad laboral? Puedes enviarme un mensaje
@@ -316,6 +330,30 @@
     </footer>
 
     <script src="recursos/portafolio.js"></script>
+
+    <script>
+        // Script para el botón de scroll to top
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.style.display = 'block';
+            } else {
+                scrollTopBtn.style.display = 'none';
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+    <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Volver arriba">
+    &#8679; <!-- Flecha hacia arriba en Unicode -->
+    </button>
 </body>
 
 </html>
