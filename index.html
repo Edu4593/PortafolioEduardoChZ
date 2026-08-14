@@ -329,31 +329,15 @@
         </div>
     </footer>
 
-    <script src="recursos/portafolio.js"></script>
-
      <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Volver arriba">
     &#8679; <!-- Flecha hacia arriba en Unicode -->
     </button>
 
-    <script>
-        // Script para el botón de scroll to top
-        const scrollTopBtn = document.getElementById('scrollTopBtn');
+    <script src="recursos/portafolio.js"></script>
 
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                scrollTopBtn.style.display = 'block';
-            } else {
-                scrollTopBtn.style.display = 'none';
-            }
-        });
+     
 
-        scrollTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-    </script>
+    
 
    
 </body>
